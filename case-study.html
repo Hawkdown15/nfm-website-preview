@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navodayans Talk — Nav Fusion Media case study</title>
+<meta name="description" content="How Nav Fusion Media built Navodayans Talk into a 50,000-person media platform: podcast production, a publishing system and a community.">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Mukta:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .cs-head{padding:clamp(108px,12vw,160px) 0 clamp(26px,3vw,40px)}
+  .cs-head .eyebrow{margin-bottom:20px}
+  .cs-head h1{font-size:clamp(44px,7.6vw,104px);line-height:.95;letter-spacing:-.035em;font-weight:500;max-width:18ch}
+  .cs-head h1 em{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:400}
+  .cs-head .lede{margin-top:24px;color:var(--slate);font-size:clamp(16px,1.5vw,20px);line-height:1.55;max-width:56ch}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--line);margin-top:clamp(30px,4vw,48px);padding-top:20px}
+  .meta div span{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);margin-bottom:6px}
+  .meta div b{font-weight:500;font-size:14px}
+  @media(max-width:760px){.meta{grid-template-columns:1fr 1fr}}
+
+  .cover{background:var(--navy);color:var(--paper);padding:clamp(50px,7vw,90px) 0;position:relative;overflow:hidden}
+  .cover .cv-in{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+  .cover .big{font-size:clamp(56px,11vw,150px);line-height:.9;letter-spacing:-.04em;font-weight:500}
+  .cover .big em{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:400;color:var(--saffron)}
+  .cover .cap{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,247,245,.55);max-width:24ch;line-height:1.6}
+  .cover .ring{position:absolute;right:-120px;top:-120px;width:460px;height:460px;border:1px solid rgba(247,147,30,.3);border-radius:50%}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+  .stats div{padding:26px 0}
+  .stats div+div{border-left:1px solid var(--line);padding-left:clamp(18px,3vw,40px)}
+  .stats b{font-size:clamp(28px,3.2vw,40px);font-weight:500;letter-spacing:-.03em}
+  .stats span{display:block;font-size:12.5px;color:var(--slate);margin-top:6px;max-width:24ch}
+  @media(max-width:760px){.stats{grid-template-columns:1fr}.stats div+div{border-left:none;border-top:1px solid var(--line);padding-left:0}}
+
+  .body{display:grid;grid-template-columns:220px 1fr;gap:clamp(28px,5vw,72px);padding:clamp(44px,6vw,80px) 0}
+  .rail{position:sticky;top:110px;align-self:start;font-size:12.5px;color:var(--slate);display:grid;gap:18px}
+  .rail h5{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin-bottom:6px}
+  .rail ul{list-style:none;display:grid;gap:6px}
+  .prose h2{font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.02em;margin:0 0 14px}
+  .prose h2 em{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:400}
+  .prose p{font-size:16px;line-height:1.7;color:#33404F;max-width:62ch;margin-bottom:18px}
+  .prose .blk{margin-bottom:clamp(36px,5vw,56px)}
+  .prose ul.plain{list-style:none;display:grid;gap:10px;margin:6px 0 0}
+  .prose ul.plain li{padding-left:20px;position:relative;font-size:15.5px;line-height:1.6;color:#33404F}
+  .prose ul.plain li:before{content:"";position:absolute;left:0;top:10px;width:8px;height:1px;background:var(--saffron)}
+  @media(max-width:860px){.body{grid-template-columns:1fr}.rail{position:static;grid-template-columns:1fr 1fr}}
+
+  .frames{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 0}
+  .frame{position:relative;aspect-ratio:3/2;background:var(--navy);color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;padding:18px;font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.2}
+  .frame.alt{background:var(--paper);color:var(--navy);border:1px solid var(--line)}
+  .frame:nth-child(3){background:var(--slate)}
+  .frame .fl{display:flex;justify-content:space-between;width:100%;font-family:"Jost",sans-serif;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-bottom:auto;font-style:normal}
+
+  table.res{width:100%;border-collapse:collapse;font-size:14.5px}
+  table.res th{text-align:left;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-weight:400;padding:0 0 12px;border-bottom:1px solid var(--line)}
+  table.res td{padding:14px 0;border-bottom:1px solid var(--line)}
+  table.res td:last-child{text-align:right;color:var(--slate)}
+  .tbc{font-size:11px;color:var(--slate);margin-top:12px;font-style:italic}
+
+  .pull{border-left:2px solid var(--saffron);padding:6px 0 6px 24px;margin:8px 0 0}
+  .pull p{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(20px,2.4vw,28px);line-height:1.4;color:var(--navy);margin:0}
+  .pull cite{display:block;margin-top:14px;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+
+  .next{border-top:1px solid var(--line);padding:clamp(34px,4vw,54px) 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .next .l{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+  .next a{font-size:clamp(24px,3vw,38px);font-weight:500;letter-spacing:-.02em;display:flex;align-items:center;gap:14px}
+  .next a:hover{color:var(--slate)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to case study</a>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a href="index.html"><img src="assets/nfm-logo-horizontal-navy.svg" alt="Nav Fusion Media"></a>
+    <nav class="nav-links">
+      <a href="work.html">Work</a>
+      <a href="services.html">Services</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="index.html#process">Process</a>
+      <a href="insights.html">Insights</a>
+    </nav>
+    <a class="btn solid" href="https://wa.me/918750543233?text=Hi%20NFM%2C%20I%20want%20a%2020-minute%20content%20audit%20for%20my%20brand." target="_blank" rel="noopener">Book a 20-min audit <span class="arw">&rarr;</span></a>
+    <button class="burger" id="open" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet">
+  <div class="sh-top">
+    <img src="assets/nfm-logo-horizontal-warm-white.svg" alt="Nav Fusion Media">
+    <button class="x" id="close" aria-label="Close">&#215;</button>
+  </div>
+  <nav>
+    <a href="work.html">Work</a>
+    <a href="services.html">Services</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="index.html#process">Process</a>
+    <a href="insights.html">Insights</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+  <div class="sh-foot">Delhi · contact@navfusionmedia.com</div>
+</div>
+
+<section class="cs-head">
+  <div class="wrap">
+    <div class="eyebrow">Case study 01 · Media platform</div>
+    <h1>A community of 50,000, <em>built one episode at a time.</em></h1>
+    <p class="lede">Navodayans Talk started as an alumni podcast. Five years later it is a media platform with its own publishing rhythm, its own audience and its own revenue lines. This is the system behind it.</p>
+
+    <div class="meta">
+      <div><span>Client</span><b>Navodayans Talk</b></div>
+      <div><span>Services</span><b>Podcast, social, design</b></div>
+      <div><span>Timeline</span><b>2021 — ongoing</b></div>
+      <div><span>Location</span><b>Delhi, India</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="cover">
+  <div class="ring"></div>
+  <div class="wrap cv-in">
+    <div>
+      <div class="cap" style="margin-bottom:18px">Community built</div>
+      <div class="big">50,000<em>+</em></div>
+    </div>
+    <div class="cap">Not bought. Not boosted.<br>Built by publishing every week for five years.</div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats">
+    <div><b>Weekly</b><span>publishing cadence, without a missed month</span></div>
+    <div><b>3</b><span>formats: long-form, shorts, carousels</span></div>
+    <div><b>In-house</b><span>shoot, edit, design and distribution</span></div>
+  </div>
+</div>
+
+<main class="wrap body" id="main">
+  <aside class="rail">
+    <div><h5>Scope</h5><ul><li>Podcast production</li><li>Short-form editing</li><li>Brand and templates</li><li>Channel management</li></ul></div>
+    <div><h5>Stack</h5><ul><li>YouTube</li><li>Instagram</li><li>LinkedIn</li><li>WhatsApp community</li></ul></div>
+  </aside>
+
+  <div class="prose">
+    <div class="blk">
+      <h2>The brief, in one line</h2>
+      <p>Give JNV alumni a place to be taken seriously. No motivational filler, no recycled campus nostalgia. Real conversations with people who had actually built something, published on a schedule that never slipped.</p>
+      <p>The hard part was never the first episode. It was episode forty, in a week when nobody had time.</p>
+    </div>
+
+    <div class="blk">
+      <h2>What we built</h2>
+      <ul class="plain">
+        <li>A fixed studio format: same lights, same two angles, same opening line. Recording a guest takes ninety minutes, not a day.</li>
+        <li>A weekly batch system: one shoot day produces four episodes and twenty shorts.</li>
+        <li>A template set for thumbnails, titles and carousels, so the channel looks like one channel.</li>
+        <li>A publishing calendar that the community can predict, across YouTube, Instagram and LinkedIn.</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <h2>The work</h2>
+      <div class="frames">
+        <div class="frame"><i class="fl"><span>Thumbnail system</span><span>01</span></i>A face, one line, no arrows.</div>
+        <div class="frame alt"><i class="fl"><span>Carousel</span><span>02</span></i>Quote, context, one ask.</div>
+        <div class="frame"><i class="fl"><span>Shorts</span><span>03</span></i>One idea per 40 seconds.</div>
+        <div class="frame alt"><i class="fl"><span>Set design</span><span>04</span></i>The same frame every week.</div>
+      </div>
+      <p class="tbc">Design frames are placeholders. Real stills and episode art will replace them before publishing.</p>
+    </div>
+
+    <div class="blk">
+      <h2>What changed</h2>
+      <table class="res">
+        <thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Period</th></tr></thead>
+        <tbody>
+          <tr><td>Community</td><td>—</td><td>50,000+</td><td>5 years</td></tr>
+          <tr><td>Publishing consistency</td><td>Ad hoc</td><td>Weekly</td><td>Ongoing</td></tr>
+          <tr><td>Shoot days per month</td><td>—</td><td>1</td><td>Ongoing</td></tr>
+          <tr><td>Episodes per shoot day</td><td>—</td><td>4</td><td>Ongoing</td></tr>
+        </tbody>
+      </table>
+      <p class="tbc">View, watch-time and follower figures are held back until the analytics export is verified.</p>
+    </div>
+
+    <div class="blk">
+      <div class="pull">
+        <p>“We stopped chasing views and started keeping a publishing habit. The audience followed the habit.”</p>
+        <cite>Quote to be recorded with the founder</cite>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h2>What we would do differently</h2>
+      <p>We would have started the shorts engine a year earlier. The long-form episodes built trust, but the shorts did the discovery, and we treated them as an afterthought for too long.</p>
+    </div>
+  </div>
+</main>
+
+<div class="wrap">
+  <div class="next">
+    <div>
+      <div class="l">Next project</div>
+      <a href="work.html">Quantum School <span class="arw">&rarr;</span></a>
+    </div>
+    <a class="btn" href="work.html">All work</a>
+  </div>
+</div>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="rv">You have the audience. <em>We can build the system.</em></h2>
+    <div class="cta-row rv">
+      <p>Twenty minutes, no deck. We will tell you the three things we would change first.</p>
+      <div class="btns">
+        <a class="btn solid" href="https://wa.me/918750543233?text=Hi%20NFM%2C%20I%20read%20the%20Navodayans%20Talk%20case%20study." target="_blank" rel="noopener">WhatsApp us <span class="arw">&rarr;</span></a>
+        <a class="btn" href="mailto:contact@navfusionmedia.com?subject=Project%20enquiry">Email the studio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <img src="assets/nfm-logo-horizontal-warm-white.svg" alt="Nav Fusion Media">
+        <div style="max-width:30ch;line-height:1.6">Editorial-cinematic creative production and digital growth agency. Delhi.</div>
+      </div>
+      <div><h5>Studio</h5><ul><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="index.html#process">Process</a></li><li><a href="insights.html">Insights</a></li></ul></div>
+      <div><h5>Services</h5><ul><li><a href="services.html#video">Video production</a></li><li><a href="services.html#youtube">YouTube</a></li><li><a href="services.html#ads">Paid ads</a></li><li><a href="services.html#web">Web design</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="mailto:contact@navfusionmedia.com">contact@navfusionmedia.com</a></li><li><a href="https://wa.me/918750543233" target="_blank" rel="noopener">+91 87505 43233</a></li><li><span class="clock" id="clock">--:--:--</span> IST</li></ul></div>
+    </div>
+    <div class="f-bot">
+      <span>&copy; 2026 Nav Fusion Media. All rights reserved.</span>
+      <span>Privacy · Terms · Accessibility</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.querySelector('.nav');
+addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>12)},{passive:true});
+const sheet=document.getElementById('sheet');
+document.getElementById('open').onclick=()=>sheet.classList.add('open');
+document.getElementById('close').onclick=()=>sheet.classList.remove('open');
+sheet.querySelectorAll('a').forEach(a=>a.onclick=()=>sheet.classList.remove('open'));
+
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+function tick(){
+  const d=new Date();
+  const ist=new Date(d.getTime()+(d.getTimezoneOffset()*60000)+330*60000);
+  const el=document.getElementById('clock'); if(el) el.textContent=ist.toTimeString().slice(0,8);
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
